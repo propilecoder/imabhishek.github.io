@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Abhishek Kumar — Network Security Engineer</title>
+  <meta name="description" content="Abhishek Kumar — Network Security Engineer. Routing, VPNs, Firewalls, GCP. Detailed labs, projects and resume." />
+  <meta name="author" content="Abhishek Kumar" />
+  <meta property="og:title" content="Abhishek Kumar — Network Security Engineer" />
+  <meta property="og:description" content="Routing, VPNs, Firewalls, GCP. Read labs, projects, and download resume." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================
+       Variables & Base
+       ============================ */
+    :root{
+      --bg:#0b1220;
+      --panel:#0f1724;
+      --muted:#9aa7b5;
+      --text:#e6eef6;
+      --accent:#06b6d4;
+      --accent-2:#7dd3fc;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --maxw:1200px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+    }
+    /* LIGHT THEME OVERRIDES */
+    #theme-toggle:checked ~ .site {
+      --bg: #f7fafc;
+      --panel: #ffffff;
+      --muted: #4b5563;
+      --text: #0b1220;
+      --glass: rgba(11,18,32,0.02);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(6,182,212,0.04), transparent),
+                  linear-gradient(180deg,var(--bg) 0%, #07101a 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.55;
+      -webkit-text-size-adjust:100%;
+    }
+
+    /* Hidden theme toggle input (CSS-only theme switch) */
+    #theme-toggle { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; opacity: 0; }
+
+    /* Site container that reacts to toggle */
+    .site{max-width:var(--maxw); margin:0 auto; padding-bottom:80px;}
+
+    /* ============================
+       Header / Navigation
+       ============================ */
+    header{
+      position:sticky; top:0; z-index:200;
+      backdrop-filter: blur(8px);
+      background: linear-gradient(180deg, rgba(6,10,15,0.35), rgba(6,10,15,0.15));
+      border-bottom:1px solid rgba(255,255,255,0.04);
+    }
+    .navinner{max-width:var(--maxw); margin:0 auto; display:flex;align-items:center;gap:16px;padding:12px 20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:44px;height:44px;border-radius:10px;flex:0 0 44px;
+      display:inline-grid; place-items:center; font-weight:700; color:#001;
+      background: linear-gradient(135deg,var(--accent),var(--accent-2));
+      box-shadow:0 6px 18px rgba(6,182,212,0.12), inset 0 -8px 16px rgba(255,255,255,0.04);
+      color:#001;
+    }
+    .brand h1{font-size:1rem;margin:0;line-height:1}
+    .brand p{margin:0;font-size:0.8rem;color:var(--muted)}
+
+    nav{margin-left:auto}
+    nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;align-items:center}
+    nav a{color:var(--text); text-decoration:none; font-weight:600; font-size:0.95rem; padding:8px 12px; border-radius:8px}
+    nav a:hover, nav a:focus{background:var(--glass); color:var(--accent)}
+
+    /* Theme toggle label */
+    .theme-toggle-label{
+      display:inline-flex; align-items:center; gap:8px; cursor:pointer;
+      padding:8px;border-radius:10px;background:transparent;font-weight:600;color:var(--muted);
+    }
+    .theme-dot{
+      width:12px;height:12px;border-radius:6px;background:var(--accent);box-shadow:0 2px 8px rgba(6,182,212,0.2)
+    }
+
+    /* ============================
+       Hero
+       ============================ */
+    .hero{
+      display:grid; grid-template-columns: 1fr 360px; gap:32px; align-items:center;
+      padding:80px 20px 40px;
+    }
+    .hero-left{padding-right:8px}
+    .title{font-size:2.6rem; margin-bottom:8px; line-height:1.05}
+    .subtitle{color:var(--muted); font-size:1.05rem;margin-bottom:18px}
+    .cta-row{display:flex; gap:12px; margin-top:14px; flex-wrap:wrap}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px; padding:12px 18px; border-radius:10px;
+      font-weight:700; cursor:pointer; border:none; text-decoration:none;
+    }
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#001}
+    .btn-outline{border:1px solid rgba(255,255,255,0.06); color:var(--text); background:transparent}
+
+    .hero-meta{display:flex; gap:14px; margin-top:18px; color:var(--muted); font-size:0.95rem}
+    .stat{background:var(--glass); padding:8px 12px; border-radius:10px; font-weight:600}
+
+    /* Profile card */
+    .hero-right{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:var(--radius); padding:18px; position:relative; box-shadow:0 8px 30px rgba(6,10,15,0.6);
+    }
+    .profile-pic{
+      width:120px;height:120px;border-radius:14px;overflow:hidden;margin:0 auto;display:block;
+      background: linear-gradient(135deg,#0f1724, #07101a);
+      display:grid; place-items:center; font-weight:700; font-size:34px; color:var(--accent-2)
+    }
+    .profile-info{margin-top:14px;text-align:center}
+    .profile-info p{margin:6px 0;color:var(--muted);font-size:0.95rem}
+    .socials{display:flex;gap:10px;justify-content:center;margin-top:10px}
+    .socials a{display:inline-flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:var(--glass); color:var(--text); font-weight:600; text-decoration:none}
+    .socials svg{width:16px;height:16px;opacity:0.95}
+
+    /* ============================
+       Sections (About, Skills, Projects)
+       ============================ */
+    section { padding:36px 20px; margin-top:10px}
+    .section-title{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+    .section-title h2{margin:0;font-size:1.2rem}
+    .panel{background:var(--panel); padding:22px; border-radius:var(--radius); box-shadow: 0 10px 30px rgba(3,6,10,0.35)}
+
+    /* About layout */
+    .about-grid{display:grid; grid-template-columns:1fr 360px; gap:24px; align-items:start}
+    .about-left p{color:var(--muted); margin-bottom:12px}
+    .about-stats{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:12px}
+    .stat-card{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent); padding:12px; border-radius:10px}
+    .small{font-size:0.85rem; color:var(--muted)}
+
+    /* Skills */
+    .skills-grid{display:grid; grid-template-columns: 1fr 1fr; gap:20px}
+    .skill-group{margin-bottom:12px}
+    .skill-name{display:flex;justify-content:space-between; font-weight:700; font-size:0.95rem}
+    .bar{height:12px; background:rgba(255,255,255,0.04); border-radius:999px; overflow:hidden; margin-top:8px}
+    .bar > i{display:block;height:100%; background:linear-gradient(90deg,var(--accent),var(--accent-2)); transform-origin:left; transform:scaleX(0); transition:transform 1.2s cubic-bezier(.2,.9,.25,1)}
+    /* use data-percent to set final scale via CSS variable and apply on load using :root? we'll set inline style for each .bar > i: --scale:0.9 */
+    .bar > i{ transform: scaleX(var(--scale,0)) }
+
+    /* Tools / commands */
+    pre{background:rgba(0,0,0,0.15); padding:14px; border-radius:10px; overflow:auto; font-family:var(--mono); font-size:0.9rem; color:var(--accent-2)}
+    code{color:var(--accent-2)}
+
+    /* Projects */
+    .project-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px}
+    .project-card{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent); box-shadow:0 8px 26px rgba(3,6,10,0.4)}
+    .project-card h3{margin:0 0 8px 0}
+    .project-card p{color:var(--muted); margin-bottom:10px}
+    .project-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .link-btn{font-weight:700;padding:8px 12px;border-radius:8px;background:var(--glass); text-decoration:none;color:var(--text)}
+    .link-btn:hover{color:var(--accent)}
+
+    /* Modal details using :target (pure CSS) */
+    .modal {
+      position:fixed; inset:0; display:grid; place-items:center; padding:30px;
+      background: linear-gradient(180deg, rgba(2,6,23,0.8), rgba(2,6,23,0.85));
+      opacity:0; pointer-events:none; transform:scale(0.98); transition:all 0.25s ease;
+    }
+    .modal:target{ opacity:1; pointer-events:auto; transform:scale(1); }
+    .modal .modal-card{ max-width:980px; width:100%; max-height:90vh; overflow:auto; padding:22px; border-radius:12px; background:var(--panel) }
+    .modal-close{ display:inline-block; margin-left:auto; text-decoration:none; color:var(--muted); font-weight:700; padding:8px 12px; border-radius:8px; background:transparent }
+
+    /* Resume & contact */
+    .resume-cta{display:flex; gap:12px; align-items:center; justify-content:center; margin-top:12px}
+    .contact-grid{display:grid; grid-template-columns:1fr 360px; gap:20px}
+    .contact-list li{margin-bottom:10px; color:var(--muted)}
+
+    /* Footer */
+    footer{padding:24px 20px; text-align:center; color:var(--muted); font-size:0.9rem}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr; text-align:center}
+      .about-grid, .contact-grid{grid-template-columns:1fr}
+      nav ul{gap:10px}
+      .hero-right{order:-1}
+    }
+    @media (max-width:600px){ .title{font-size:2rem} .logo{width:40px;height:40px} nav a{font-size:0.9rem;padding:8px} }
+  </style>
+</head>
+<body>
+  <!-- CSS-only theme toggle input (checked = light) -->
+  <input id="theme-toggle" type="checkbox" aria-hidden="true">
+
+  <div class="site" role="main" aria-labelledby="main-heading">
+    <!-- Header / Nav -->
+    <header role="banner">
+      <div class="navinner">
+        <div class="brand" aria-hidden="false">
+          <div class="logo" aria-hidden="true">AK</div>
+          <div>
+            <h1 style="font-size:0.95rem;margin-bottom:4px">Abhishek Kumar</h1>
+            <p style="margin:0;font-size:0.78rem;color:var(--muted)">Network Security Engineer • Bangalore</p>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation">
+          <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#resume">Resume</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li>
+              <!-- Theme toggle using label for the hidden checkbox -->
+              <label for="theme-toggle" class="theme-toggle-label" title="Toggle light / dark theme">
+                <span class="theme-dot" aria-hidden="true"></span>
+                <span style="font-size:0.86rem;color:var(--muted)">Theme</span>
+              </label>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="hero" class="hero" aria-labelledby="main-heading">
+      <div class="hero-left">
+        <h1 id="main-heading" class="title">Abhishek Kumar</h1>
+        <p class="subtitle">Network Security Engineer — Routing, VPNs, Firewalls, Hybrid Cloud Networking (GCP). Practical labs, automation, and threat-aware topology design.</p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projects" aria-label="View projects">View Projects</a>
+          <a class="btn btn-outline" href="#contact" aria-label="Contact me">Contact</a>
+          <a class="btn btn-outline" href="#resume" aria-label="Download resume">Download Resume</a>
+        </div>
+
+        <div class="hero-meta" style="margin-top:18px">
+          <div class="stat"><strong>1.4y</strong><div class="small">Software / infra experience</div></div>
+          <div class="stat"><strong>CCNA/CCNP</strong><div class="small">Ongoing labs</div></div>
+          <div class="stat"><strong>GCP ACE</strong><div class="small">Certified</div></div>
+        </div>
+      </div>
+
+      <aside class="hero-right" aria-label="Profile and socials">
+        <div class="profile-pic" role="img" aria-label="Profile initials or photo">
+          AK
+        </div>
+        <div class="profile-info">
+          <p style="font-weight:700">Network Security Engineer</p>
+          <p class="small">+91 93482 86835 • <a href="mailto:abhishek.kum801@gmail.com">abhishek.kum801@gmail.com</a></p>
+          <div class="socials" style="margin-top:12px">
+            <a href="https://github.com/imkumarabhishek" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <!-- GitHub SVG -->
+              <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.89.57.1.78-.25.78-.56 0-.28-.01-1.03-.02-2.02-3.2.7-3.88-1.55-3.88-1.55-.52-1.32-1.28-1.67-1.28-1.67-1.05-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.27 1.19-3.07-.12-.29-.52-1.45.11-3.02 0 0 .98-.31 3.2 1.18a11.02 11.02 0 0 1 5.82 0c2.22-1.5 3.2-1.18 3.2-1.18.63 1.57.24 2.73.12 3.02.74.8 1.19 1.81 1.19 3.07 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.08.78 2.18 0 1.57-.01 2.84-.01 3.23 0 .31.21.67.79.56C20.71 21.38 24 17.08 24 12 24 5.65 18.35.5 12 .5z"/></svg>
+              <span style="margin-left:6px">GitHub</span>
+            </a>
+
+            <a href="https://linkedin.com/in/imkumarabhishek" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <!-- LinkedIn SVG -->
+              <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px"><path d="M20.45 20.45h-3.6v-5.35c0-1.28-.03-2.92-1.78-2.92-1.79 0-2.06 1.4-2.06 2.85v5.42h-3.6V9h3.46v1.56h.05c.48-.9 1.66-1.85 3.42-1.85 3.66 0 4.34 2.41 4.34 5.54v6.7zM5.34 7.43c-1.15 0-2.08-.94-2.08-2.09C3.26 4.19 4.2 3.25 5.34 3.25c1.15 0 2.09.93 2.09 2.09 0 1.15-.94 2.09-2.09 2.09zM7.14 20.45H3.54V9h3.6v11.45z"/></svg>
+              <span style="margin-left:6px">LinkedIn</span>
+            </a>
+
+            <a href="mailto:abhishek.kum801@gmail.com" aria-label="Email">
+              <!-- Mail SVG -->
+              <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/></svg>
+              <span style="margin-left:6px">Email</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="section-title">
+        <h2 id="about-heading">About</h2>
+      </div>
+      <div class="about-grid panel" role="article">
+        <div class="about-left">
+          <p><strong>Who am I:</strong> I'm a curious & motivated Network Security Engineer with a strong hands-on focus. I design, build and secure complex network topologies, integrate cloud and on-prem networks, and implement VPN/firewall architectures tailored to business needs.</p>
+
+          <p><strong>Approach:</strong> I blend software engineering practices (automation, source control, repeatable infra) with deep networking fundamentals — converting theory into repeatable lab builds and production-ready configs.</p>
+
+          <div style="margin-top:12px">
+            <h3 style="margin-bottom:6px">Key strengths</h3>
+            <ul>
+              <li>Designing secure site-to-site and remote-access VPNs, with focus on IKE, certificates, NAT-T and HA.</li>
+              <li>Firewall policy design (NGFW rules, application-layer controls, threat prevention tuning).</li>
+              <li>Routing automation & troubleshooting (OSPF multi-area, BGP peering, route-maps, policy control).</li>
+              <li>Cloud networking (hybrid connectivity, toggling between cloud-native firewalls and NGFW appliances).</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="about-right" style="padding-left:14px">
+          <div style="margin-bottom:12px" class="stat-card">
+            <div style="font-weight:800">Experience</div>
+            <div class="small">Software Engineer — GlobalLogic India (Sep 2022 – Oct 2023)</div>
+            <div class="small" style="margin-top:6px">Worked on backend services, observability and production testing. Transitioned into network engineering through training and labs.</div>
+          </div>
+
+          <div style="margin-top:12px" class="stat-card">
+            <div style="font-weight:800">Education</div>
+            <div class="small">B.Tech Computer Science — BPUT, Odisha (2017–2021)</div>
+            <div style="margin-top:6px" class="small">CGPA: 8.24</div>
+          </div>
+
+          <div style="margin-top:12px" class="stat-card">
+            <div style="font-weight:800">Certifications</div>
+            <ul style="margin-top:8px; color:var(--muted); padding-left:18px">
+              <li>Google Cloud Associate Cloud Engineer (ACE)</li>
+              <li>Fortinet Certified Fundamentals in Cybersecurity</li>
+              <li>CCNA & CCNP — in progress (hands-on labs)</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" aria-labelledby="skills-heading">
+      <div class="section-title"><h2 id="skills-heading">Skills & Tools (detailed)</h2></div>
+      <div class="panel">
+        <div style="display:grid; grid-template-columns:1fr 360px; gap:20px">
+          <div>
+            <!-- Networking & Protocols -->
+            <h3 style="margin-bottom:8px">Networking & Protocols</h3>
+            <p class="small">IPv4 & IPv6, subnetting, VLSM, VLANs, Trunking, STP, EtherChannel, QoS basics, multicast basics, DHCP/DNS</p>
+
+            <div class="skill-group" style="margin-top:10px">
+              <div class="skill-name"><span>OSPF (single & multi-area)</span><span class="small">90%</span></div>
+              <div class="bar"><i style="--scale:0.9"></i></div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-name"><span>BGP (eBGP / iBGP basics)</span><span class="small">78%</span></div>
+              <div class="bar"><i style="--scale:0.78"></i></div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-name"><span>Switching (VLAN, STP, EtherChannel)</span><span class="small">88%</span></div>
+              <div class="bar"><i style="--scale:0.88"></i></div>
+            </div>
+
+            <!-- Security -->
+            <h3 style="margin-top:18px">Network Security</h3>
+            <p class="small">Firewall policy design, NGFWs, IDS/IPS basics, logging, alerting, and packet inspection.</p>
+            <div class="skill-group">
+              <div class="skill-name"><span>Firewall (ASA, Palo Alto, Forti)</span><span class="small">88%</span></div>
+              <div class="bar"><i style="--scale:0.88"></i></div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-name"><span>VPNs (IPsec, DMVPN, SSL)</span><span class="small">86%</span></div>
+              <div class="bar"><i style="--scale:0.86"></i></div>
+            </div>
+
+            <!-- Cloud -->
+            <h3 style="margin-top:18px">Cloud & Automation</h3>
+            <p class="small">GCP VPC architecture, hybrid VPN, Terraform basics, automating topologies.</p>
+            <div class="skill-group">
+              <div class="skill-name"><span>GCP Networking & VPC</span><span class="small">80%</span></div>
+              <div class="bar"><i style="--scale:0.80"></i></div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-name"><span>Terraform (infra as code - basics)</span><span class="small">65%</span></div>
+              <div class="bar"><i style="--scale:0.65"></i></div>
+            </div>
+
+            <!-- Tools -->
+            <h3 style="margin-top:18px">Tools & Analysis</h3>
+            <ul>
+              <li>EVE-NG, GNS3, Cisco Packet Tracer</li>
+              <li>Wireshark (deep packet analysis), Tcpdump</li>
+              <li>GCP CLI (gcloud), Git, Bash, basic Python scripting</li>
+              <li>VMware Workstation for nested labs</li>
+            </ul>
+          </div>
+
+          <!-- Right column: examples & commands -->
+          <aside>
+            <h3>CLI / Sample configs</h3>
+            <p class="small">Copy-paste friendly snippets used in labs and interviews.</p>
+
+            <div style="margin-top:10px">
+              <strong>OSPF single-area (Router)</strong>
+              <pre><code>router ospf 1
+ network 10.10.0.0 0.0.255.255 area 0
+ network 192.168.1.0 0.0.0.255 area 0
+!</code></pre>
+
+              <strong>Basic BGP (edge router)</strong>
+              <pre><code>router bgp 65001
+ neighbor 203.0.113.2 remote-as 65002
+ network 198.51.100.0 mask 255.255.255.0
+!</code></pre>
+
+              <strong>IPsec (Cisco IOS) — simple site-to-site</strong>
+              <pre><code>crypto isakmp policy 10
+ encr aes 256
+ hash sha256
+ authentication pre-share
+crypto isakmp key MySecretKey address 203.0.113.2
+
+crypto ipsec transform-set TS esp-aes 256 esp-sha-hmac
+crypto map MAP 10 ipsec-isakmp
+ set peer 203.0.113.2
+ set transform-set TS
+ match address 120
+interface GigabitEthernet0/0
+ ip address 198.51.100.1 255.255.255.0
+ crypto map MAP
+!</code></pre>
+
+              <strong>GCP: Create a VPC network & firewall</strong>
+              <pre><code>gcloud compute networks create prod-vpc --subnet-mode=custom
+gcloud compute networks subnets create prod-subnet --network=prod-vpc --range=10.10.0.0/24 --region=asia-south1
+gcloud compute firewall-rules create allow-ssh --network=prod-vpc --allow tcp:22 --source-ranges=203.0.113.0/24
+</code></pre>
+
+              <strong>Terraform: Example resource (GCP)</strong>
+              <pre><code>resource "google_compute_network" "prod" {
+  name                    = "prod-vpc"
+  auto_create_subnetworks = false
+}
+</code></pre>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="section-title"><h2 id="projects-heading">Highlighted Projects & Lab Repositories</h2></div>
+
+      <div class="project-grid" role="list">
+        <!-- Project 1 -->
+        <article class="project-card" role="listitem">
+          <h3>CCNA / Routing & Switching Labs</h3>
+          <p>Comprehensive lab set focusing on VLANs, inter-VLAN routing, STP, OSPF & access control lists designed for CCNA/CCNP readiness.</p>
+          <div class="project-actions">
+            <a class="link-btn" href="#proj-ccna">View details</a>
+            <a class="link-btn" href="https://github.com/imkumarabhishek/ccna-network-labs" target="_blank" rel="noopener">Repo (placeholder)</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card">
+          <h3>VPN Security Labs (IPsec / DMVPN / SSL)</h3>
+          <p>End-to-end examples: Cisco ASA site-to-site IPsec, DMVPN hub-spoke, FortiGate SSL remote access demo with troubleshooting notes.</p>
+          <div class="project-actions">
+            <a class="link-btn" href="#proj-vpn">View details</a>
+            <a class="link-btn" href="https://github.com/imkumarabhishek/vpn-security-labs" target="_blank" rel="noopener">Repo (placeholder)</a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card">
+          <h3>GCP Network Automation</h3>
+          <p>Infrastructure-as-code examples creating secure VPCs, firewall modules, and hybrid VPN gateways with Terraform + gcloud scripts.</p>
+          <div class="project-actions">
+            <a class="link-btn" href="#proj-gcp">View details</a>
+            <a class="link-btn" href="https://github.com/imkumarabhishek/gcp-network-automation" target="_blank" rel="noopener">Repo (placeholder)</a>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card">
+          <h3>Packet Flow Analysis & Tutorials</h3>
+          <p>Series of writeups: 'Life of a Packet' — ARP, DNS resolution, TCP handshake, HTTP request/response, and illustrations using Wireshark captures.</p>
+          <div class="project-actions">
+            <a class="link-btn" href="#proj-packet">View details</a>
+            <a class="link-btn" href="https://github.com/imkumarabhishek/packet-flow-explained" target="_blank" rel="noopener">Repo (placeholder)</a>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
+        <article class="project-card">
+          <h3>Firewall Configuration Repository</h3>
+          <p>Curated configs for ASA, Palo Alto and FortiGate: NAT rules, ACLs, application-based policies, and debug/checklist documents.</p>
+          <div class="project-actions">
+            <a class="link-btn" href="#proj-fw">View details</a>
+            <a class="link-btn" href="https://github.com/imkumarabhishek/firewall-configs" target="_blank" rel="noopener">Repo (placeholder)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Modals for project deep-dive (CSS :target) -->
+    <!-- CCNA modal -->
+    <section id="proj-ccna" class="modal" aria-hidden="false" role="dialog" aria-label="CCNA project details">
+      <div class="modal-card">
+        <a class="modal-close" href="#projects" title="Close">Close ✕</a>
+        <h2>CCNA / Routing & Switching Labs — Deep Dive</h2>
+        <p class="small">Goal: Understand Layer 2 and Layer 3 fundamentals through reproducible topologies and validation steps.</p>
+
+        <h3 style="margin-top:12px">Topology & Scope</h3>
+        <ul>
+          <li>3-switch access/core distribution lab — VLANs, trunking (802.1Q), STP scenarios and root guard.</li>
+          <li>Multi-router OSPF lab — single-area and multi-area designs, route summarization, and LSA types troubleshooting.</li>
+          <li>BGP lab for basic internet peering & route filtering with route-maps and prefix-lists.</li>
+        </ul>
+
+        <h3>How to reproduce (EVE-NG)</h3>
+        <ol>
+          <li>Create nodes: 3 x Catalyst switches (images), 3 x IOS routers.</li>
+          <li>Assign links and configure VLANs + trunks on switches.</li>
+          <li>Configure OSPF with `router ospf 1` and `network` statements to advertise connected subnets.</li>
+        </ol>
+
+        <h3>Verification & Troubleshooting</h3>
+        <pre><code># Show OSPF neighbors
+show ip ospf neighbor
+
+# Confirm interface and trunk status
+show interface trunk
+
+# Check routing table
+show ip route
+
+# Debugging STP
+show spanning-tree
+</code></pre>
+
+        <h3>Repository layout suggestion</h3>
+        <pre><code>ccna-network-labs/
+├─ topologies/
+│  ├─ lab-01-basic-vlan.gns3
+│  └─ lab-02-ospf-area0.virl
+├─ configs/
+│  ├─ switch01.txt
+│  └─ router01.txt
+└─ README.md (lab steps, expected outputs)</code></pre>
+
+        <p style="margin-top:12px">Back to <a href="#projects">projects</a>.</p>
+      </div>
+    </section>
+
+    <!-- VPN modal -->
+    <section id="proj-vpn" class="modal" role="dialog" aria-label="VPN project details">
+      <div class="modal-card">
+        <a class="modal-close" href="#projects">Close ✕</a>
+        <h2>VPN Security Labs — Deep Dive</h2>
+        <p class="small">Goal: Build robust site-to-site and remote access VPNs covering real-world considerations (NAT-T, IKE versions, HA).</p>
+
+        <h3>Implemented topologies</h3>
+        <ul>
+          <li>Site-to-site: Cisco IOS & ASA peering with pre-shared keys and certificate-based auth.</li>
+          <li>DMVPN (Hub-Spoke): mGRE + NHRP + IPsec protection for spoke-to-spoke comms.</li>
+          <li>SSL VPN: FortiGate and Palo Alto GlobalProtect remote access demos.</li>
+        </ul>
+
+        <h3>Sample DMVPN config (high-level)</h3>
+        <pre><code>! Hub
+interface Tunnel0
+ ip address 10.0.0.1 255.255.255.0
+ ip nhrp network-id 1
+ ip nhrp map multicast dynamic
+ tunnel source GigabitEthernet0/0
+ tunnel mode gre multipoint
+!
+! Spoke
+interface Tunnel0
+ ip address 10.0.0.2 255.255.255.0
+ ip nhrp map 10.0.0.1 198.51.100.1
+ ip nhrp nhs 10.0.0.1
+ tunnel source GigabitEthernet0/0
+ tunnel mode gre multipoint
+</code></pre>
+
+        <h3>Troubleshooting tips</h3>
+        <ul>
+          <li>Use `debug crypto isakmp` and `debug crypto ipsec` carefully on routers for IKE/IPsec issues.</li>
+          <li>Check phase1/phase2 lifetimes, algorithms and NAT traversal flags.</li>
+          <li>Use packet captures (Wireshark) at both ends to inspect IKE exchange & ESP packets.</li>
+        </ul>
+
+        <p style="margin-top:12px">Back to <a href="#projects">projects</a>.</p>
+      </div>
+    </section>
+
+    <!-- GCP modal -->
+    <section id="proj-gcp" class="modal" role="dialog" aria-label="GCP project details">
+      <div class="modal-card">
+        <a class="modal-close" href="#projects">Close ✕</a>
+        <h2>GCP Network Automation — Deep Dive</h2>
+        <p class="small">Goal: Build reproducible, secure cloud network topologies and automate via Terraform + gcloud.</p>
+
+        <h3>Example architecture</h3>
+        <ul>
+          <li>Prod VPC (multi-subnet), separated by service tiers (web/app/db subnets).</li>
+          <li>Cloud VPN gateway connecting to on-prem edge router (BGP optional) for hybrid connectivity.</li>
+          <li>Firewall rules for least-privilege access & logging to Cloud Logging.</li>
+        </ul>
+
+        <h3>Sample Terraform module (snippet)</h3>
+        <pre><code>resource "google_compute_network" "vpc" {
+  name = "prod-vpc"
+  auto_create_subnetworks = false
+}
+resource "google_compute_subnetwork" "web" {
+  name          = "subnet-web"
+  ip_cidr_range = "10.10.10.0/24"
+  region        = "asia-south1"
+  network       = google_compute_network.vpc.self_link
+}</code></pre>
+
+        <h3>Deployment & tests</h3>
+        <ol>
+          <li>Run `terraform fmt && terraform init && terraform apply` in CI pipeline with service account key stored as secret.</li>
+          <li>Validate firewall rules using `gcloud compute firewall-rules list` and run small connectivity tests from Compute instances.</li>
+        </ol>
+
+        <p style="margin-top:12px">Back to <a href="#projects">projects</a>.</p>
+      </div>
+    </section>
+
+    <!-- Packet Flow modal -->
+    <section id="proj-packet" class="modal" role="dialog" aria-label="Packet flow project details">
+      <div class="modal-card">
+        <a class="modal-close" href="#projects">Close ✕</a>
+        <h2>Packet Flow Analysis — Deep Dive</h2>
+
+        <h3>Life of a Packet (HTTP request example)</h3>
+        <ol>
+          <li>Client resolves domain via DNS & obtains server IP (UDP/53). DNS recursion/forwarders may be involved.</li>
+          <li>Client sends TCP SYN to server (SYN, seq=x). NAT/Firewall may alter source/destination as needed.</li>
+          <li>Server responds with SYN-ACK (SYN-ACK, seq=y, ack=x+1). Client completes handshake with ACK.</li>
+          <li>Client sends HTTP GET. Server responds with HTTP 200 and payload (data frames). TCP FIN exchange closes connection.</li>
+        </ol>
+
+        <h3>Wireshark verification</h3>
+        <pre><code># Filter examples
+dns
+tcp.port == 80
+ip.addr == 198.51.100.10
+</code></pre>
+
+        <p style="margin-top:12px">Back to <a href="#projects">projects</a>.</p>
+      </div>
+    </section>
+
+    <!-- FW modal -->
+    <section id="proj-fw" class="modal" role="dialog" aria-label="Firewall project details">
+      <div class="modal-card">
+        <a class="modal-close" href="#projects">Close ✕</a>
+        <h2>Firewall Configs & Policy — Deep Dive</h2>
+        <p class="small">What I document: NAT examples, ACL order and behavior, application-based rules (Palo Alto), zones, and best-practice logging.</p>
+
+        <h3>Example ASA NAT (static)</h3>
+        <pre><code>object network WEB-SERVER
+ host 192.0.2.10
+ nat (inside,outside) static 198.51.100.10
+</code></pre>
+
+        <h3>Palo Alto — security rule basics</h3>
+        <ul>
+          <li>Use application-based controls over port-based where possible.</li>
+          <li>Apply source/destination zones, users (if available), and application filters.</li>
+          <li>Enable logging at session start and end for auditing.</li>
+        </ul>
+
+        <p style="margin-top:12px">Back to <a href="#projects">projects</a>.</p>
+      </div>
+    </section>
+
+    <!-- RESUME -->
+    <section id="resume" aria-labelledby="resume-heading">
+      <div class="section-title"><h2 id="resume-heading">Resume</h2></div>
+      <div class="panel" style="text-align:center">
+        <p class="small">Download my detailed CV with full project timelines, training, and certifications.</p>
+        <div class="resume-cta">
+          <!-- file name must match file you upload to repo -->
+          <a class="btn btn-primary" href="Abhishek%20Kumar_Resume_2025.pdf" download>Download Resume (PDF)</a>
+          <a class="btn btn-outline" href="https://www.credly.com/badges/538e8c5c-bb47-4b9b-9329-d2bd1a8e0f12/public_url" target="_blank" rel="noopener">GCP Badge</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="section-title"><h2 id="contact-heading">Contact & Social</h2></div>
+      <div class="contact-grid panel">
+        <div>
+          <p class="small">I’m open to network engineering, security, and cloud roles. I also mentor juniors on packet flow and lab-building.</p>
+          <ul class="contact-list">
+            <li><strong>Email:</strong> <a href="mailto:abhishek.kum801@gmail.com">abhishek.kum801@gmail.com</a></li>
+            <li><strong>Phone:</strong> +91 93482 86835</li>
+            <li><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/imkumarabhishek" target="_blank">linkedin.com/in/imkumarabhishek</a></li>
+            <li><strong>GitHub:</strong> <a href="https://github.com/imkumarabhishek" target="_blank">github.com/imkumarabhishek</a></li>
+          </ul>
+
+          <p style="margin-top:12px" class="small">If you prefer a quick call, include proposed times and I'll confirm availability.</p>
+        </div>
+
+        <aside>
+          <div class="panel" style="background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);">
+            <h3 style="margin-top:0">Quick Links</h3>
+            <ul style="color:var(--muted); padding-left:18px">
+              <li><a href="#projects">Project repos & labs</a></li>
+              <li><a href="#skills">Technical skills & CLI snippets</a></li>
+              <li><a href="#resume">Download resume</a></li>
+            </ul>
+            <p style="margin-top:12px" class="small">Tip: add your photo to replace the AK tile: <code>profile-pic</code> div. Replace placeholders for real repo links.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div style="max-width:var(--maxw); margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:8px 20px">
+        <div>© <strong>Abhishek Kumar</strong> — Network Security Engineer • <span class="small">Bangalore, India</span></div>
+        <div class="small">Built with HTML & CSS — Deploy: GitHub Pages</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- No JS required. Everything uses CSS-only patterns (checkbox theme, :target modals) -->
+</body>
+</html>
